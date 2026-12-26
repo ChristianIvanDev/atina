@@ -14,8 +14,8 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-import pyarrow.dataset as ds  # type: ignore[import-untyped]
-import pyarrow.parquet as pq  # type: ignore[import-untyped]
+import pyarrow.dataset as ds
+import pyarrow.parquet as pq
 
 EN_MUESTRA = 400
 # La muestra se ve en una página pública: fuera lo de adultos, tabaco y armas.

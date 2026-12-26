@@ -39,3 +39,7 @@ ignore = ["S101"]
 testpaths = ["pruebas"]
 pythonpath = ["."]
 filterwarnings = ["error"]
+
+[[tool.mypy.overrides]]
+module = "pyarrow.*"
+ignore_missing_imports = true
