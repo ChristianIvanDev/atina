@@ -1,0 +1,13 @@
+[
+  { "id": "basico", "nombre": "Como viene de fábrica", "campos": { "titulo": 1 } },
+  { "id": "acentos", "nombre": "Ignorar acentos", "campos": { "titulo.acentos": 1 }, "contra": "basico" },
+  { "id": "raiz", "nombre": "Juntar singular y plural", "campos": { "titulo.raiz": 1 }, "contra": "acentos" },
+  { "id": "cortas", "nombre": "También en palabras de cuatro letras", "campos": { "titulo.cortas": 1 }, "contra": "raiz" },
+  { "id": "repetidas", "nombre": "Que repetir no dé tanta ventaja", "campos": { "titulo.repetidas": 1 }, "contra": "cortas" },
+  { "id": "marca", "nombre": "Buscar en la marca", "campos": { "titulo.repetidas": 1, "marca": 0.2 }, "contra": "repetidas" },
+  { "id": "errores", "nombre": "Corregir lo mal escrito", "campos": { "titulo.repetidas": 1, "marca": 0.2 }, "corrige": true, "contra": "marca" },
+  { "id": "sinonimos", "nombre": "Entender sinónimos", "campos": { "titulo.repetidas": 1, "marca": 0.2 }, "corrige": true, "sinonimos": true, "contra": "errores" },
+  { "id": "vacias", "nombre": "Quitar «de», «para» y «con»", "campos": { "titulo.vacias": 1, "marca": 0.2 }, "corrige": true, "contra": "errores", "descartado": true },
+  { "id": "pares", "nombre": "Premiar palabras que van juntas", "campos": { "titulo.repetidas": 1, "marca": 0.2, "titulo.pares": 0.3 }, "corrige": true, "contra": "errores", "descartado": true },
+  { "id": "difusa", "nombre": "Aceptar parecidos en todo", "campos": { "titulo.repetidas": 1, "marca": 0.2 }, "difusa": true, "contra": "marca", "descartado": true }
+]

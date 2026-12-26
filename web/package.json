@@ -1,0 +1,30 @@
+{
+  "name": "atina-pagina",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run",
+    "pagina": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^6.0.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "http-server": "^14.1.1",
+    "typescript": "5.9",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

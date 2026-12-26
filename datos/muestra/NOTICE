@@ -1,0 +1,9 @@
+Estos datos vienen de «Shopping Queries Dataset», de Amazon:
+https://github.com/amazon-science/esci-data
+
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Licencia Apache 2.0 (archivo LICENSE de esta carpeta).
+
+Cambios: se tomó solo la parte en español, se eligieron al azar 400 búsquedas del
+examen y los productos que alguien calificó para ellas, se dejaron clave, título y
+marca, y se quitaron las búsquedas y los productos de adultos, tabaco y armas.

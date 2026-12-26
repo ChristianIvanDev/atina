@@ -1,0 +1,31 @@
+# Un grupo por línea, de una sola palabra. Salieron de las búsquedas de entrenamiento y se escogieron a mano.
+abrigo, chaqueta, chaqueton, cazadora
+alfombra, alfombrilla
+antifaz, mascara, careta
+boligrafo, boli
+braga, braguita
+cacahuete, cacauete, mani
+carcasa, funda
+colonia, perfume, parfum
+cortina, estor
+cuaderno, libreta
+cuero, piel
+estanteria, estante, balda
+gorra, visera
+halloween, hallowen
+jersey, sueter, pullover
+levis, levi's
+lampara, foco
+loreal, l'oreal
+mochila, bolsa
+ordenador, computadora, pc
+patinete, scooter
+pegatina, vinilo, sticker
+pelo, cabello
+portatil, laptop, notebook
+raton, mouse
+repuesto, recambio
+reloj, watch, smartwatch
+sillon, butaca
+telefono, movil, celular, smartphone
+television, televisor, tele, tv

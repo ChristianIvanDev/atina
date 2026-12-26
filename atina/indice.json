@@ -1,0 +1,176 @@
+{
+  "settings": {
+    "index": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "similarity": {
+        "repetidas": {
+          "type": "BM25",
+          "k1": 0.3,
+          "b": 0.75
+        }
+      }
+    },
+    "analysis": {
+      "char_filter": {
+        "tildes_sueltas": {
+          "type": "pattern_replace",
+          "pattern": "\\p{Mn}+",
+          "replacement": ""
+        }
+      },
+      "filter": {
+        "acentos": {
+          "type": "asciifolding"
+        },
+        "cortas": {
+          "type": "pattern_replace",
+          "pattern": "^(\\p{L}{3})[aeo]$",
+          "replacement": "$1"
+        },
+        "raiz": {
+          "type": "stemmer",
+          "language": "light_spanish"
+        },
+        "vacias": {
+          "type": "stop",
+          "stopwords": []
+        },
+        "sinonimos": {
+          "type": "synonym",
+          "synonyms": []
+        },
+        "pares": {
+          "type": "shingle",
+          "min_shingle_size": 2,
+          "max_shingle_size": 2,
+          "output_unigrams": false
+        }
+      },
+      "analyzer": {
+        "acentos": {
+          "char_filter": [
+            "tildes_sueltas"
+          ],
+          "tokenizer": "standard",
+          "filter": [
+            "lowercase",
+            "acentos"
+          ]
+        },
+        "raiz": {
+          "char_filter": [
+            "tildes_sueltas"
+          ],
+          "tokenizer": "standard",
+          "filter": [
+            "lowercase",
+            "acentos",
+            "raiz"
+          ]
+        },
+        "cortas": {
+          "char_filter": [
+            "tildes_sueltas"
+          ],
+          "tokenizer": "standard",
+          "filter": [
+            "lowercase",
+            "acentos",
+            "cortas",
+            "raiz"
+          ]
+        },
+        "vacias": {
+          "char_filter": [
+            "tildes_sueltas"
+          ],
+          "tokenizer": "standard",
+          "filter": [
+            "lowercase",
+            "acentos",
+            "vacias",
+            "cortas",
+            "raiz"
+          ]
+        },
+        "pares": {
+          "char_filter": [
+            "tildes_sueltas"
+          ],
+          "tokenizer": "standard",
+          "filter": [
+            "lowercase",
+            "acentos",
+            "cortas",
+            "raiz",
+            "pares"
+          ]
+        },
+        "sinonimos": {
+          "char_filter": [
+            "tildes_sueltas"
+          ],
+          "tokenizer": "standard",
+          "filter": [
+            "lowercase",
+            "acentos",
+            "cortas",
+            "raiz",
+            "sinonimos"
+          ]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "titulo": {
+        "type": "text",
+        "analyzer": "standard",
+        "copy_to": "todo",
+        "fields": {
+          "acentos": {
+            "type": "text",
+            "analyzer": "acentos"
+          },
+          "raiz": {
+            "type": "text",
+            "analyzer": "raiz"
+          },
+          "cortas": {
+            "type": "text",
+            "analyzer": "cortas"
+          },
+          "vacias": {
+            "type": "text",
+            "analyzer": "vacias",
+            "similarity": "repetidas"
+          },
+          "pares": {
+            "type": "text",
+            "analyzer": "pares"
+          },
+          "repetidas": {
+            "type": "text",
+            "analyzer": "cortas",
+            "similarity": "repetidas"
+          }
+        }
+      },
+      "marca": {
+        "type": "text",
+        "analyzer": "cortas",
+        "copy_to": "todo"
+      },
+      "todo": {
+        "type": "text",
+        "analyzer": "acentos"
+      }
+    }
+  }
+}

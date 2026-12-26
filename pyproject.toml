@@ -1,0 +1,41 @@
+[project]
+name = "atina"
+version = "0.1.0"
+description = "Un buscador de productos en español sobre OpenSearch, con cada mejora medida contra lo que calificaron personas."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Christian Ivan Espinoza Gaytan" }]
+
+[project.scripts]
+atina = "atina.__main__:main"
+
+[project.optional-dependencies]
+pruebas = ["pytest>=8", "ruff", "mypy"]
+datos = ["pyarrow>=20"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["atina*"]
+
+[tool.setuptools.package-data]
+atina = ["*.json"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"pruebas/*" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["pruebas"]
+pythonpath = ["."]
+filterwarnings = ["error"]
